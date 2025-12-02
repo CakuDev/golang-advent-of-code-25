@@ -29,20 +29,20 @@ func check(err error) {
 
 func getPart1Password(lines []string) int {
 	password := 0
-	current_position := 50
+	currentPosition := 50
 	for _, line := range lines {
 		// Get direction and amount from line
 		rotation := getRotationValue(line)
-		current_position += rotation
+		currentPosition += rotation
 
 		// Check for out of bound (0-99)
-		current_position = current_position % 100
-		if current_position < 0 {
-			current_position = 100 + current_position
+		currentPosition = currentPosition % 100
+		if currentPosition < 0 {
+			currentPosition = 100 + currentPosition
 		}
 
 		// Increase password counter when position is equals to 0
-		if current_position == 0 {
+		if currentPosition == 0 {
 			password += 1
 		}
 	}
@@ -52,28 +52,28 @@ func getPart1Password(lines []string) int {
 
 func getPart2Password(lines []string) int {
 	password := 0
-	current_position := 50
+	currentPosition := 50
 	for _, line := range lines {
 		// Get direction and amount from line
 		rotation := getRotationValue(line)
-		new_position := current_position + rotation
+		newPosition := currentPosition + rotation
 
 		// Check if the dial has crossed the 0 (multiple laps possible)
-		if new_position >= 100 {
-			password += new_position / 100
+		if newPosition >= 100 {
+			password += newPosition / 100
 		}
-		if new_position <= 0 {
-			password += (-new_position + 100) / 100
+		if newPosition <= 0 {
+			password += (-newPosition + 100) / 100
 			// If the left rotation starts at 0, the first lap doesn't count
-			if current_position == 0 {
+			if currentPosition == 0 {
 				password -= 1
 			}
 		}
 		// Check for out of bound (0-99)
-		current_position = new_position
-		current_position = current_position % 100
-		if current_position < 0 {
-			current_position = 100 + current_position
+		currentPosition = newPosition
+		currentPosition = currentPosition % 100
+		if currentPosition < 0 {
+			currentPosition = 100 + currentPosition
 		}
 	}
 
